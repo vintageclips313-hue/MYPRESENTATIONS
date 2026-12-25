@@ -1,0 +1,25 @@
+/* ============================================================
+   مسرح العبارة والجواب (الحالات الديناميكية)
+   ============================================================ */
+
+/* ---------- العبارة ---------- */
+.q-phrase { filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.32)); }
+.q-phrase .glyph { opacity: 0; will-change: transform, opacity, filter; }
+.q-phrase.is-static .glyph { opacity: 1; }
+.q-phrase .glyph path { fill: url(#qInk); }
+
+/* ---------- الجواب: في مكان العبارة تمامًا ---------- */
+.answer-svg .ans-src { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.25)); }
+.answer-svg .ans-src .glyph { opacity: 0; }
+.answer-svg .ans-src .glyph path { fill: #f2e5cf; transition: fill 0.55s ease; }
+.answer-svg .ans-src .glyph.hl-keep path { fill: #f7d38a; }
+.answer-svg .ans-src .glyph.hl-extra path { fill: #dd9a7e; }
+
+.answer-svg .ans-target { opacity: 0; }
+.answer-svg .ans-target path { fill: url(#goldAns); }
+.answer-svg.is-celebrating .ans-target,
+.answer-svg.is-static .ans-target { filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.36)); }
+
+/* وضع تقليل الحركة: النتيجة النهائية ظاهرة مباشرة */
+.answer-svg.is-static .ans-src .glyph { opacity: 0; }
+.answer-svg.is-static .ans-target { opacity: 1; }

@@ -1,0 +1,151 @@
+/* ============================================================
+   هيكل صفحات السؤال/الجواب، علامة الخلفية، وأزرار التنقّل
+   ============================================================ */
+
+/* علامة الاستفهام في الخلفية (صفحة السؤال) */
+.game__watermark {
+  position: absolute;
+  left: clamp(6px, 2vw, 34px);
+  bottom: -0.14em;
+  z-index: 0;
+  font-family: var(--font-display), var(--font-body);
+  font-weight: 800;
+  font-size: clamp(220px, 29vw, 470px);
+  line-height: 0.82;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(243, 209, 135, 0.115);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* كلمة «الجواب» في خلفية صفحة الإجابة */
+.game__watermark--answer {
+  font-size: clamp(110px, 14.5vw, 230px);
+  bottom: -0.08em;
+  -webkit-text-stroke-color: rgba(243, 209, 135, 0.13);
+}
+
+/* رأس الصفحة: «السؤال ١» يمينًا وعدد الكلمات كبيرًا يسارًا، على سطر واحد بلا زخارف */
+.game__head {
+  position: absolute;
+  top: clamp(26px, 4.8vh, 54px);
+  left: var(--pad-x);
+  right: var(--pad-x);
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.08s forwards;
+}
+
+.game__kicker {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(8px, 0.9vw, 13px);
+  font-family: var(--font-display), var(--font-body);
+  font-weight: 700;
+  font-size: clamp(23px, 2.3vw, 36px);
+  line-height: 1;
+  color: var(--cream);
+  padding-top: 0.08em;
+  white-space: nowrap;
+}
+
+.game__num {
+  font-family: var(--font-display), var(--font-body);
+  font-weight: 800;
+  font-size: clamp(38px, 4vw, 62px);
+  line-height: 0.88;
+  padding-top: 0.12em;
+  background: linear-gradient(115deg, #fbe7b4 0%, #e4b35a 52%, #c98d38 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* عدد الكلمات («كلمة واحدة»، «كلمتان»…) كبير على اليسار بحجم يقارب رقم السؤال */
+.game__count {
+  --count-dy: 0.15em; /* ضبط بصري لمحاذاة عدد الكلمات مع «السؤال ١» */
+  font-family: var(--font-display), var(--font-body);
+  font-weight: 800;
+  font-size: clamp(30px, 3.7vw, 56px);
+  line-height: 1;
+  /* الحشوة تمنح الحروف النقطية مساحة رسم كافية مع background-clip: text، والهوامش السالبة تعوّضها */
+  padding: calc(0.16em + var(--count-dy)) 0.06em 0.08em 0.06em;
+  margin: -0.16em -0.06em -0.08em -0.06em;
+  white-space: nowrap;
+  color: var(--gold-2);
+  background: linear-gradient(115deg, #fbe7b4 0%, #e4b35a 52%, #c98d38 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* مسرح العبارة/الجواب: الرسم يملأ الصفحة ويتوسّط فيها */
+.game {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.stage-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+/* ---------- أزرار التنقّل: سهمان رقيقان على الحافتين ---------- */
+.nav {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  width: clamp(52px, 5.4vw, 76px);
+  height: clamp(64px, 8vw, 104px);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  opacity: 0.42;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(-50%);
+  transition: opacity 0.3s ease, color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn svg {
+  width: clamp(28px, 2.5vw, 38px);
+  height: clamp(28px, 2.5vw, 38px);
+  display: block;
+}
+
+.nav-btn:hover { opacity: 0.95; color: #fff6e3; }
+.nav-btn:active { opacity: 1; }
+.nav-btn:disabled { opacity: 0; pointer-events: none; }
+
+.nav-btn--prev { right: clamp(2px, 1vw, 18px); }
+.nav-btn--next { left: clamp(2px, 1vw, 18px); }
+
+/* همسة حركية خفيفة لأيقونة سهم «التالي» في الغلاف (الزرّ نفسه ثابت فلا يهرب من المؤشّر) */
+.nav-btn.is-beckon svg {
+  animation: beckon 2.8s ease-in-out infinite;
+}
+
+@keyframes beckon {
+  0%, 100% { opacity: 0.55; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(-7px); }
+}

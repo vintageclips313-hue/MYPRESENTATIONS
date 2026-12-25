@@ -1,0 +1,155 @@
+/* ============================================================
+   صفحة الختام: شكرًا المتلألئة + النص المرافق للصوت
+   ============================================================ */
+.thanks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 72px);
+  padding-top: clamp(40px, 8vh, 96px);
+  padding-bottom: clamp(40px, 8vh, 96px);
+  padding-right: calc(var(--pad-x) + clamp(14px, 1.8vw, 30px));
+  padding-left: var(--pad-x);
+  direction: rtl;
+}
+
+.thanks__audio { display: none; }
+
+/* ---------- شكرًا: كبيرة، على اليمين، تلمع بهدوء ---------- */
+.thanks__title {
+  margin: 0;
+  text-align: right;
+  align-self: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(110px, 17.5vw, 300px);
+  line-height: 0.95;
+  white-space: nowrap;
+  opacity: 0;
+  animation: thanksIn 1.5s var(--ease-out) 0.2s forwards;
+  will-change: transform, opacity;
+}
+
+.thanks__title span {
+  display: inline-block;
+  /* حشوة عمودية ضمن مساحة الرسم حتى لا تُقصّ أعالي «شكرًا» ونقطها مع background-clip: text،
+     والهوامش السالبة تعوّضها فلا يتغيّر مكان العنوان */
+  padding: 0.18em 0.12em 0.16em 0.04em;
+  margin: -0.18em 0 -0.16em 0;
+  background: linear-gradient(104deg,
+    #c9923f 0%,
+    #e7bd6e 18%,
+    #fff0cc 34%,
+    #eec378 48%,
+    #cf9846 62%,
+    #f6d790 80%,
+    #c9923f 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.4));
+  animation: thanksShimmer 7.5s ease-in-out infinite;
+}
+
+@keyframes thanksShimmer {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+@keyframes thanksIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); filter: blur(12px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ---------- النص الذي يمشي مع الكلام ---------- */
+.thanks__narration {
+  align-self: center;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.1vh, 22px);
+  text-align: right;
+}
+
+.tline {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(21px, 2.25vw, 36px);
+  line-height: 1.6;
+  color: var(--cream);
+  text-align: right;
+}
+
+/* كل كلمة تظهر وحدها في وقتها مع الكلام: مخفيّة ثم تنبسط وتتّضح */
+.tw {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.32em);
+  filter: blur(6px);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.62s var(--ease-out),
+    filter 0.5s var(--ease-out),
+    color 0.45s ease;
+}
+
+.tw.is-on { opacity: 0.66; transform: none; filter: blur(0); color: var(--cream); }
+.tw.is-on.is-active { opacity: 1; color: #fff6e3; text-shadow: 0 0 26px rgba(243, 209, 135, 0.22); }
+/* عند انتهاء الكلام يهدأ كل شيء على إضاءة كاملة */
+.thanks__narration.is-done .tw.is-on { opacity: 1; }
+
+/* شعار «أفكار» يحلّ محلّ كلمة «وسام» داخل السطر الأول */
+.tw--logo { vertical-align: -0.28em; }
+.tline__logo {
+  display: block;
+  width: 1.34em;
+  height: 1.34em;
+  margin: 0 0.14em;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(243, 209, 135, 0.55), 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* التوقيع: صديقكم ربيع + الصورة الرمزية آخر شيء */
+.tline--sign {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-top: clamp(4px, 0.9vh, 10px);
+}
+
+.tline__who { white-space: nowrap; }
+.tw--name, .tw--name.is-on { font-weight: 700; color: var(--gold-2); }
+.tw--name.is-on.is-active { color: var(--gold-2); text-shadow: 0 0 30px rgba(243, 209, 135, 0.35); }
+
+.tw.tline__avatar {
+  display: inline-flex;
+  width: 1.55em;
+  height: 1.55em;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(243, 209, 135, 0.5), 0 10px 24px rgba(0, 0, 0, 0.4);
+  transform: scale(0.72) translateY(0.18em);
+  filter: blur(4px);
+  transition:
+    opacity 0.8s var(--ease-out) 0.1s,
+    transform 0.95s var(--ease-spring) 0.1s,
+    filter 0.6s var(--ease-out) 0.1s;
+}
+
+.tw.tline__avatar.is-on { opacity: 1; transform: none; filter: blur(0); }
+
+.tline__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}

@@ -1,0 +1,142 @@
+/* ============================================================
+   التكيّف مع الشاشات
+   ============================================================ */
+
+/* شاشات قصيرة الارتفاع (لابتوب 16:10 أو أقل) */
+@media (max-height: 700px) and (min-aspect-ratio: 1/1) {
+  .hero { padding-top: 18px; padding-bottom: 18px; }
+  .arch { height: min(76vh, 640px); }
+  .explain { gap: 18px; padding-top: 12px; padding-bottom: 12px; }
+  .demo-card { width: min(100%, 900px, calc((100dvh - 210px) * 16 / 9)); }
+  .thanks { padding-top: 28px; padding-bottom: 28px; }
+  .thanks__narration { gap: 10px; }
+}
+
+/* آيباد طولي / شاشات عمودية */
+@media (max-aspect-ratio: 1/1), (max-width: 780px) {
+  :root { --pad-x: clamp(18px, 4.6vw, 40px); }
+
+  /* الغلاف */
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: center;
+    justify-items: center;
+    gap: clamp(10px, 2.2vh, 26px);
+    padding-top: clamp(22px, 5vh, 54px);
+    padding-bottom: clamp(16px, 4vh, 44px);
+    text-align: center;
+  }
+  .hero__text { text-align: center; }
+  .hero__line--a { font-size: clamp(48px, 8.4vw, 78px); }
+  .hero__line--b { font-size: clamp(84px, 14.5vw, 142px); }
+  .hero__sub { font-size: clamp(22px, 3.4vw, 32px); margin-top: clamp(12px, 2vh, 22px); }
+  .hero__art { width: 100%; }
+  .arch { height: min(46vh, 500px); margin: 0 auto; }
+
+  /* الطريقة */
+  .explain { gap: clamp(16px, 2.8vh, 30px); padding-top: 14px; padding-bottom: 14px; }
+  .explain__lead { font-size: clamp(20px, 3vw, 30px); }
+  .demo-card { width: min(100%, 920px, calc((100dvh - 190px) * 16 / 9)); }
+
+  /* السؤال والجواب */
+  .game__head { top: clamp(18px, 3.6vh, 38px); }
+  .game__kicker { font-size: clamp(22px, 3.3vw, 32px); }
+  .game__num { font-size: clamp(36px, 5.6vw, 54px); }
+  .game__count { font-size: clamp(28px, 4.8vw, 46px); --count-dy: 0.17em; }
+  .game__watermark { font-size: clamp(180px, 42vw, 360px); bottom: calc(clamp(12px, 2.2vh, 22px) + 48px); }
+  .game__watermark--answer { font-size: clamp(84px, 19vw, 190px); }
+
+  /* الختام */
+  .thanks {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: center;
+    gap: clamp(18px, 3.6vh, 40px);
+    padding: clamp(24px, 6vh, 60px) var(--pad-x);
+  }
+  .thanks__title { text-align: center; font-size: clamp(110px, 25vw, 230px); }
+  .thanks__narration { max-width: 620px; text-align: right; gap: clamp(8px, 1.6vh, 16px); }
+  .tline { font-size: clamp(19px, 3vw, 28px); }
+
+  /* أزرار التنقّل: زوج هادئ في أسفل الوسط بعيدًا عن المحتوى */
+  .nav-btn {
+    top: auto;
+    bottom: calc(clamp(12px, 2.2vh, 22px) + env(safe-area-inset-bottom, 0px));
+    width: 56px;
+    height: 52px;
+    transform: none;
+  }
+  .nav-btn--prev { right: calc(50% + 14px); }
+  .nav-btn--next { left: calc(50% + 14px); }
+  .nav-btn.is-beckon svg { animation-name: beckonFlat; }
+  @keyframes beckonFlat {
+    0%, 100% { opacity: 0.55; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(-7px); }
+  }
+}
+
+/* هاتف عمودي */
+@media (max-width: 540px) {
+  .hero { padding-top: 26px; padding-bottom: 22px; gap: 12px; }
+  .hero__line--a { font-size: clamp(44px, 12.5vw, 58px); }
+  .hero__line--b { font-size: clamp(78px, 21vw, 102px); }
+  .hero__sub { font-size: 21px; margin-top: 12px; }
+  .arch { height: min(48vh, 420px); }
+
+  .explain__lead { font-size: 19px; }
+  .demo-card { border-radius: 18px; }
+
+  .game__head { top: 18px; gap: 10px; }
+  .game__kicker { font-size: 21px; gap: 8px; }
+  .game__num { font-size: 34px; }
+  .game__count { font-size: clamp(24px, 6.6vw, 34px); --count-dy: 0.3em; }
+  .game__watermark { left: 4px; bottom: 84px; }
+  .game__watermark--answer { left: 4px; }
+  /* على الهاتف نُكبّر المسرح قليلًا ليبقى النحت واضحًا وجسورًا */
+  .game > .stage-svg { inset: auto; left: -6%; top: -6%; width: 112%; height: 112%; }
+
+  .thanks { gap: 20px; padding: 34px var(--pad-x) 44px; }
+  .thanks__title { font-size: clamp(96px, 31vw, 150px); }
+  .thanks__narration { gap: 9px; }
+  .tline { font-size: 19px; line-height: 1.6; }
+  .tline--sign { margin-top: 4px; }
+
+  .nav-btn { width: 52px; height: 48px; }
+  .nav-btn svg { width: 26px; height: 26px; }
+}
+
+/* شاشة قصيرة جدًا */
+@media (max-height: 460px) {
+  .hero { padding-top: 10px; padding-bottom: 10px; }
+  .arch { height: min(82vh, 600px); }
+  .explain { gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+  .explain__lead { font-size: 18px; }
+  .thanks { padding-top: 16px; padding-bottom: 16px; gap: 16px; }
+  .thanks__title { font-size: clamp(84px, 13vw, 180px); }
+  .thanks__narration { gap: 5px; }
+  .tline { font-size: 15px; line-height: 1.5; }
+  .tw.tline__avatar { width: 1.35em; height: 1.35em; }
+}
+
+/* احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .hero .anim,
+  .explain__lead,
+  .demo-card,
+  .game__head,
+  .thanks__title { animation: none !important; opacity: 1 !important; }
+  .demo-card::after { animation: none !important; display: none; }
+  .thanks__title span { animation: none !important; background-position: 50% 0 !important; }
+  .nav-btn.is-beckon svg { animation: none !important; }
+  .tw { opacity: 1 !important; transform: none !important; filter: none !important; }
+}

@@ -1,0 +1,87 @@
+/* ============================================================
+   صفحة الطريقة: سطر واحد + بطاقة المثال اللامعة
+   ============================================================ */
+.explain {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vh, 36px) var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 44px);
+}
+
+.explain__lead {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(21px, 2.15vw, 36px);
+  line-height: 1.55;
+  color: rgba(244, 231, 207, 0.82);
+  opacity: 0;
+  animation: fadeUp 0.95s var(--ease-out) 0.1s forwards;
+}
+
+.explain__lead b { font-weight: 700; color: var(--gold-2); }
+
+.demo-card {
+  position: relative;
+  width: min(100%, 940px, calc((100dvh - 250px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(18px, 2vw, 30px);
+  overflow: hidden;
+  border: 1px solid rgba(243, 209, 135, 0.2);
+  background: radial-gradient(80% 90% at 50% 46%, #0f3348 0%, #0a2434 46%, #06182a 100%);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(244, 231, 207, 0.08);
+  opacity: 0;
+  animation: fadeUp 1s var(--ease-out) 0.24s forwards;
+}
+
+.demo-card .answer-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* ظلّ خفيف على الحواف */
+.demo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(72% 92% at 50% 50%, transparent 56%, rgba(3, 13, 20, 0.5) 100%);
+}
+
+/* لمعة خفيفة تمسح البطاقة بهدوء */
+.demo-card::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: -55%;
+  width: 24%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(100deg,
+    transparent 0%,
+    rgba(255, 241, 213, 0.025) 30%,
+    rgba(255, 236, 196, 0.1) 50%,
+    rgba(255, 241, 213, 0.025) 70%,
+    transparent 100%);
+  transform: skewX(-14deg);
+  animation: sheenSweep 5.6s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+
+@keyframes sheenSweep {
+  0%, 58% { left: -55%; }
+  100% { left: 132%; }
+}
